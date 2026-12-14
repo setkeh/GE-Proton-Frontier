@@ -6,7 +6,7 @@
 # applied, swaps it in, renames the tool and re-packs it. Nothing else in
 # GE's build is touched, so a release is "GE-Proton, plus one DLL".
 #
-# Usage:   scripts/build.sh GE-Proton11-7-Frontier-v0.1.0
+# Usage:   scripts/build.sh GE-Proton11-17-Frontier-v0.2.0
 # Output:  dist/<tag>.tar.gz, dist/<tag>.sha512sum, dist/BUILDINFO
 #
 # Run it inside `nix develop` so the toolchain matches CI. Downloads are
