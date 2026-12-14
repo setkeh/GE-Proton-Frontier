@@ -3,9 +3,9 @@ name: Release
 # Builds a release from a tag and attaches it to a draft GitHub release.
 #
 # The tag names the GE release it is built on and our version:
-# GE-Proton11-7-Frontier-v0.1.0 is GE-Proton11-7 plus our patches, release
-# 0.1.0. See "Releasing" in the README for when to bump which part. A
-# pre-release suffix (GE-Proton11-7-Frontier-v0.2.0-rc1) marks the release as
+# GE-Proton11-17-Frontier-v0.2.0 is GE-Proton11-17 plus our patches, release
+# 0.2.0. See "Releasing" in the README for when to bump which part. A
+# pre-release suffix (GE-Proton11-17-Frontier-v0.3.0-rc1) marks the release as
 # a pre-release.
 #
 # The release is left as a draft on purpose: publish it only after
@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to rebuild, e.g. GE-Proton11-7-Frontier-v0.1.0'
+        description: 'Existing tag to rebuild, e.g. GE-Proton11-17-Frontier-v0.2.0'
         required: true
 
 jobs:
