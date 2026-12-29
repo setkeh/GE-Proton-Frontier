@@ -32,6 +32,7 @@ GE_ASSET=$GE_TAG-x86_64
 
 mkdir -p "$WORK" "$DIST"
 cd "$WORK"
+WORK=$PWD
 step() { printf '\n== %s\n' "$*"; }
 
 step "GE release $GE_TAG"
@@ -87,10 +88,17 @@ step "Build dwrite.dll"
 # Only the PE side is rebuilt. GE's unix-side dwrite.so is kept: the patch
 # does not touch the PE/unix interface, and GE's patch sets do not touch
 # dlls/dwrite at all.
+#
+# The debug info records the absolute build directory, and the build ID in
+# the DLL (and so its PE checksum) is a hash over the file before it is
+# stripped. Mapping the build directory to a fixed path makes the DLL the
+# same byte for byte wherever it is built. CROSSCFLAGS replaces Wine's
+# default "-g -O2", so both are kept.
 mkdir wine-build
 (
     cd wine-build
     ../wine-src/configure --enable-win64 --with-mingw=x86_64-w64-mingw32-gcc --disable-tests \
+        CROSSCFLAGS="-g -O2 -ffile-prefix-map=$WORK=/build" \
         --without-x --without-freetype --without-fontconfig --without-alsa --without-pulse \
         --without-gstreamer --without-opengl --without-vulkan --without-wayland --without-dbus \
         --without-cups --without-udev --without-usb --without-v4l2 --without-sane --without-gphoto \

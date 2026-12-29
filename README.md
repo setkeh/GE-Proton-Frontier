@@ -98,6 +98,12 @@ needs `umu-run` on `PATH`.
 
 Only the 64-bit `dwrite.dll` is rebuilt; EVE Frontier's browser is 64-bit.
 
+The DLL is reproducible: building a release's tag locally gives the same
+`dwrite.dll sha256` as the `BUILDINFO` in that release's tarball, so you
+can check a release was built from the stated sources. This holds from
+GE-Proton11-19-Frontier-v0.3.0; earlier DLLs differ in their build ID and
+PE checksum only.
+
 ## Releasing
 
 1. Tag `GE-ProtonX-Y-Frontier-vA.B.C` (signed) and push the tag. `GE-ProtonX-Y`
@@ -108,8 +114,10 @@ Only the 64-bit `dwrite.dll` is rebuilt; EVE Frontier's browser is 64-bit.
    A suffix such as `-rc1` builds a pre-release.
 2. The workflow builds the tarball, attests it and attaches it to a **draft**
    release.
-3. Download the draft's tarball into `dist/`, run `scripts/test.sh` against
-   it and check the KEEP Monitor in game, then publish the release.
+3. Download the draft's tarball into `dist/`, check that the `dwrite.dll
+   sha256` in its `frontier/BUILDINFO` matches a local `scripts/build.sh` of
+   the same tag, run `scripts/test.sh` against it and check the KEEP Monitor
+   in game, then publish the release.
 4. Put the new tag and its hash in `release.json`:
    `nix store prefetch-file --unpack --name source <release tarball URL>`.
 
