@@ -17,8 +17,8 @@ The KEEP Monitor loads a web font
 (`FavoritMonoStd-Light.woff2`) whose style name is empty. Windows' DirectWrite
 copes with that. Wine's crashes on it, which leaves the in-game browser blank
 or stuck on "Initializing" under every Proton version tested (GE-Proton9-27,
-UMU-Proton-10.0-4, GE-Proton11-7; GE-Proton11-17 fails the same way under
-`scripts/test.sh`).
+UMU-Proton-10.0-4, GE-Proton11-7; GE-Proton11-17, 11-19 and 11-20 fail the
+same way under `scripts/test.sh`).
 
 The patch gives such a font an empty style name instead of none, and lets
 Wine's existing naming rules take it from there (this font comes out as
@@ -36,14 +36,14 @@ Download `GE-ProtonX-Y-Frontier-vA.B.C.tar.gz` and its `.sha512sum` from
 [Releases](../../releases), then:
 
 ```sh
-sha512sum -c GE-Proton11-17-Frontier-v0.2.0.sha512sum
-tar -xf GE-Proton11-17-Frontier-v0.2.0.tar.gz -C ~/.local/share/Steam/compatibilitytools.d/
+sha512sum -c GE-Proton11-20-Frontier-v0.4.0.sha512sum
+tar -xf GE-Proton11-20-Frontier-v0.4.0.tar.gz -C ~/.local/share/Steam/compatibilitytools.d/
 ```
 
 The tarball works on any distribution; Proton brings its own runtime.
 
 - **Lutris:** restart Lutris, then EVE Frontier → *Configure* → *Runner
-  options* → *Wine version* → `GE-Proton11-17-Frontier-v0.2.0`.
+  options* → *Wine version* → `GE-Proton11-20-Frontier-v0.4.0`.
 - **Steam:** restart Steam and pick it under the game's *Compatibility*
   settings.
 
@@ -56,7 +56,7 @@ Releases are built by this repository's GitHub Actions workflow, which records
 signed build provenance for each tarball:
 
 ```sh
-gh attestation verify GE-Proton11-17-Frontier-v0.2.0.tar.gz --repo setkeh/GE-Proton-Frontier
+gh attestation verify GE-Proton11-20-Frontier-v0.4.0.tar.gz --repo setkeh/GE-Proton-Frontier
 ```
 
 Every tarball also contains `frontier/BUILDINFO` (the GE release and its
@@ -85,8 +85,8 @@ checks it against the hash recorded there.
 Everything runs in the flake's dev shell, the same toolchain CI uses:
 
 ```sh
-nix develop -c scripts/build.sh GE-Proton11-17-Frontier-v0.2.0
-nix develop -c scripts/test.sh  GE-Proton11-17-Frontier-v0.2.0 [path/to/stock/GE-Proton11-17]
+nix develop -c scripts/build.sh GE-Proton11-20-Frontier-v0.4.0
+nix develop -c scripts/test.sh  GE-Proton11-20-Frontier-v0.4.0 [path/to/stock/GE-Proton11-20]
 ```
 
 `build.sh` downloads the GE release (checked against GE's sha512), reads the
